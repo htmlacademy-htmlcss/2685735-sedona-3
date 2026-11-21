@@ -30,6 +30,7 @@
 img {
   max-width: 100%;
   height: auto;
+  object-fit: cover;
 }
 
 html {
@@ -227,14 +228,24 @@ body {
   background-color: #756257;
 }
 
-.navigation__user-list {
+.navigation__user {
+  flex-shrink: 0;
   display: flex;
+  align-items: flex-start;
   align-self: flex-start;
   max-width: 50%;
-  margin: 0;
   margin-left: auto;
-  padding: 0;
   padding-top: 7px;
+  column-gap: 20px;
+}
+
+.navigation__user-list {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  max-width: 200px;
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
 
@@ -286,22 +297,32 @@ body {
 .navigation__user-link-count {
   position: absolute;
   top: 4px;
-  right: 4px;
+  left: calc(50% - 2px);
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 20px;
+  min-width: 20px;
   height: 20px;
-  border-radius: 50%;
+  padding: 0 4px;
+  border-radius: 10px;
   font-size: 10px;
   line-height: 10px;
   color: #ffffff;
   background-color: #7db54f;
 }
 
+.navigation__user-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-wrap: wrap;
+  row-gap: 10px;
+  padding: 7px 0;
+}
+
 .navigation__user-button {
   min-width: 160px;
-  margin-left: 20px;
 }
 
 /* Главная */
@@ -311,7 +332,7 @@ body {
 }
 
 .hero {
-  padding: 51px 0 78px;
+  padding: 51px 0 82px;
   text-align: center;
   background-color: #82a0d3;
   background-image:
@@ -324,6 +345,13 @@ body {
   background-position:
     center bottom,
     center top;
+}
+
+.hero__image {
+  display: block;
+  width: 458px;
+  height: 352px;
+  margin: 0 auto;
 }
 
 .advantages {
@@ -659,14 +687,14 @@ body {
 .page-footer {
   display: flex;
   justify-content: space-between;
-  align-items: center;
   padding: 45px 70px 35px;
 }
 
 .page-footer__social {
+  width: 142px;
   display: flex;
+  align-content: flex-start;
   flex-wrap: wrap;
-  max-width: 300px;
 }
 
 .page-footer__contacts {
@@ -740,6 +768,12 @@ body {
 
 .page-footer__phone:active {
   color: rgba(117, 97, 87, 0.3);
+}
+
+.page-footer__copyright {
+  display: flex;
+  flex-direction: column;
+  row-gap: 10px;
 }
 
 .page-footer__academy {
