@@ -1232,7 +1232,7 @@ body {
   border-radius: 4px;
   background-repeat: no-repeat;
   background-position: center center;
-  transition: border-color 0.25s ease-in-out;
+  transition: border-color 0.25s ease-in-out, outline-color 0.25s ease-in-out;
 }
 
 .view__button--tile {
@@ -1251,14 +1251,10 @@ body {
   border-color: #000000;
 }
 
+.view__button:focus,
 .view__button:focus-visible {
-  outline: 2px solid #68a2ca;
-  outline-offset: -2px;
-  border: none;
-}
-
-.view__button:active {
-  border-color: #000000;
+  outline: none;
+  border-color: #68a2ca;
 }
 
 .view__button--active {
@@ -1273,38 +1269,40 @@ body {
 
 .catalog-results__item {}
 
-.hotel-card {}
-
-.hotel-card__link {
+.catalog-results__link {
   color: inherit;
   text-decoration: none;
 }
 
-.hotel-card__image {}
+.catalog-results__image {}
 
-.hotel-card__title {
+.catalog-results__name {
   margin: 0;
   font-size: 24px;
   line-height: 28px;
 }
 
-.hotel-card__type {
+.catalog-results__type {
   margin: 0;
 }
 
-.hotel-card__price {
+.catalog-results__price {
   margin: 0;
 }
 
-.hotel-card__details {}
+.catalog-results__details {}
 
-.hotel-card__favorite {}
+.catalog-results__favorite {}
 
-.hotel-card__favorite--selected {}
+.catalog-results__stars {}
 
-.hotel-card__stars {}
+.catalog-results__stars--2 {}
 
-.hotel-card__rating {
+.catalog-results__stars--3 {}
+
+.catalog-results__stars--4 {}
+
+.catalog-results__rating {
   margin: 0;
 }
 
