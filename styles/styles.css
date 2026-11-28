@@ -216,7 +216,7 @@ body {
 }
 
 .navigation__link:active {
-  color: rgba(117, 97, 87, 0.3)
+  color: rgba(117, 97, 87, 0.3);
 }
 
 .navigation__link--current::after {
@@ -1046,7 +1046,8 @@ body {
   appearance: none;
 }
 
-.catalog-filter__input--price:focus {
+.catalog-filter__input--price:focus,
+.catalog-filter__input--price:focus-visible {
   outline: none;
 }
 
@@ -1370,7 +1371,7 @@ body {
 
 .catalog-results__stars--4::before {
   width: 90px;
-  background-position-x: 0 , 24px , 48px , 72px ;
+  background-position-x: 0, 24px, 48px, 72px;
   background-image:
     url("../images/icons/star.svg"),
     url("../images/icons/star.svg"),
@@ -1433,9 +1434,421 @@ body {
   text-decoration: none;
 }
 
+.pagination__link:not(.pagination__link--current):hover,
+.pagination__link:not(.pagination__link--current):focus {
+  background-color: #68a2ca;
+}
+
+.pagination__link:not(.pagination__link--current):focus-visible {
+  outline: 3px solid #83b3d3;
+  outline-offset: -3px;
+}
+
+.pagination__link:not(.pagination__link--current):active {
+  color: rgba(255, 255, 255, 0.3);
+  background-color: #82b3d3;
+}
+
 .pagination__link--current {
   color: #000000;
   background-color: #f2f2f2;
+  cursor: default;
 }
 
-.pagination__ellipsis {}
+/* Модальные окна */
+
+.modal[open] {
+  display: flex;
+  max-width: 100%;
+  min-height: 100%;
+  width: 100vw;
+  height: 100vh;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+}
+
+.modal[open]::backdrop {
+  background-color: rgba(242, 242, 242, 0.8);
+}
+
+.modal__container {
+  position: relative;
+  box-sizing: border-box;
+  width: 717px;
+  margin: auto;
+  padding: 64px 70px;
+  border-radius: 30px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+  background-color: #ffffff;
+}
+
+.modal__close-button {
+  position: absolute;
+  top: 64px;
+  right: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: #f2f2f2;
+  cursor: pointer;
+  transition: background-color 0.25s ease-in-out;
+}
+
+.modal__close-button::before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  background-image: url("../images/icons/cross.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  transition: opacity 0.25s ease-in-out;
+}
+
+.modal__close-button:hover,
+.modal__close-button:focus {
+  background-color: #e5e5e5;
+  outline: none;
+}
+
+.modal__close-button:focus-visible {
+  outline: 3px solid #68a2ca;
+  outline-offset: -3px;
+}
+
+.modal__close-button:active {
+  background-color: #e5e5e5;
+  outline: none;
+}
+
+.modal__close-button:active::before {
+  opacity: 0.3;
+}
+
+.modal__title {
+  margin: 0;
+  margin-bottom: 64px;
+  font-size: 30px;
+  line-height: 36px;
+  text-transform: uppercase;
+}
+
+.modal__form {
+  display: grid;
+  grid-template-columns: 247px 1fr;
+  column-gap: 88px;
+  align-items: start;
+  row-gap: 23px;
+}
+
+.modal__row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  align-items: start;
+  column-gap: 10px;
+  row-gap: 4px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-inline-size: 0;
+}
+
+.modal__row--adults {
+  align-items: center;
+  grid-column: span 1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 110px);
+}
+
+.modal__row--adults .modal__label {
+  padding-top: 0;
+}
+
+.modal__row--children {
+  align-items: center;
+  grid-column: span 1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 110px);
+}
+
+.modal__row--children .modal__label {
+  padding-top: 0;
+}
+
+.modal__label {
+  padding-top: 12px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 24px;
+  text-transform: capitalize;
+  color: #000000;
+}
+
+.modal__field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  row-gap: 4px;
+}
+
+.modal__field--count {
+  flex-direction: row;
+  justify-content: space-between;
+  border-radius: 4px;
+  background-color: #f2f2f2;
+}
+
+.modal__input {
+  box-sizing: border-box;
+  margin: 0;
+  font-family: inherit;
+  border: none;
+  border-radius: 4px;
+  background-color: #f2f2f2;
+  outline-color: transparent;
+  transition:
+    background-color 0.25s ease-in-out,
+    outline-color 0.25s ease-in-out;
+}
+
+.modal__input:hover,
+.modal__input:focus {
+  background-color: #e5e5e5;
+}
+
+.modal__input:focus {
+  outline: 3px solid #83b3d3;
+}
+
+.modal__input:focus-visible {
+  outline: 3px solid #68a2ca;
+  outline-offset: -3px;
+}
+
+.modal__input--date {
+  max-width: 100%;
+  height: 48px;
+  padding: 12px 45px 12px 20px;
+  font: inherit;
+  font-size: 18px;
+  line-height: 24px;
+  color: #000000;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.modal__input--date::placeholder {
+  font: inherit;
+  font-size: 18px;
+  line-height: 24px;
+  color: #000000;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.modal__input--amount {
+  width: 31px;
+  padding: 14px 0;
+  font-size: 18px;
+  line-height: 20px;
+  font-weight: 700;
+  text-align: center;
+  color: #000000;
+  background-color: transparent;
+  appearance: textfield;
+}
+
+.modal__input--amount::-webkit-outer-spin-button,
+.modal__input--amount::-webkit-inner-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.modal__input--amount:focus {
+  outline: none;
+}
+
+.modal__date-button {
+  position: absolute;
+  top: 16px;
+  right: 22px;
+  display: block;
+  width: 16px;
+  height: 15px;
+  border: none;
+  border-radius: 2px;
+  background-color: transparent;
+  background-image: url("../images/icons/calendar.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  cursor: pointer;
+  opacity: 0.3;
+  transition: opacity 0.25s ease-in-out;
+}
+
+.modal__date-button:hover,
+.modal__date-button:focus {
+  opacity: 0.6;
+}
+
+.modal__date-button:focus-visible {
+  outline: 2px solid #68a2ca;
+  outline-offset: 1px;
+  opacity: 1;
+}
+
+.modal__date-button:active {
+  opacity: 0.3;
+}
+
+.modal__field--date:has(.modal__date-button:hover) .modal__input--date,
+.modal__field--date:has(.modal__date-button:focus) .modal__input--date,
+.modal__field--date:has(.modal__date-button:focus-visible) .modal__input--date {
+  background-color: #e5e5e5;
+}
+
+.modal__message {
+  margin: 0;
+  padding: 0 20px;
+  font-size: 16px;
+  line-height: 21px;
+  color: #333333;
+}
+
+.modal__message--error {
+  color: #ff5757;
+}
+
+.modal__counter-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 48px;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  cursor: pointer;
+  opacity: 0.3;
+  transition: opacity 0.25s ease-in-out;
+}
+
+.modal__counter-button--minus {
+  background-image: url("../images/icons/minus.svg");
+}
+
+.modal__counter-button--plus {
+  background-image: url("../images/icons/plus.svg");
+}
+
+.modal__counter-button:hover,
+.modal__counter-button:focus {
+  opacity: 1;
+}
+
+.modal__counter-button:focus-visible {
+  outline: 2px solid #68a2ca;
+  outline-offset: -2px;
+  opacity: 1;
+}
+
+.modal__label-group {
+  display: flex;
+  align-items: center;
+  column-gap: 10px;
+}
+
+.modal__submit {
+  grid-column: 1 / -1;
+  min-height: 60px;
+  margin-top: 25px;
+  padding-block: 18px;
+  font-size: 20px;
+}
+
+.tooltip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+}
+
+.tooltip__toggle {
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: transparent;
+  background-image: url("../images/icons/tooltip.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  cursor: pointer;
+  transition: opacity 0.25s ease-in-out;
+}
+
+.tooltip__toggle:hover,
+.tooltip__toggle:focus {
+  opacity: 0.6;
+}
+
+.tooltip__toggle:focus-visible {
+  outline: 2px solid #68a2ca;
+  outline-offset: -2px;
+}
+
+.tooltip__text {
+  box-sizing: border-box;
+  display: none;
+  position: absolute;
+  top: calc(100% + 15px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 256px;
+  padding: 15px 18px 18px 22px;
+  font-size: 16px;
+  line-height: 20px;
+  color: #ffffff;
+  background-color: #000000;
+  border-radius: 10px;
+  box-shadow: 0 15px 30px 0 rgba(0, 0, 0, 0.30);
+  z-index: 1000;
+}
+
+.tooltip:hover .tooltip__text,
+.tooltip:focus-within .tooltip__text {
+  display: block;
+}
+
+.tooltip__text::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 18px;
+  height: 18px;
+  background-color: #000000;
+}
+
+.tooltip__text::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 15px;
+}
